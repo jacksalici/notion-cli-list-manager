@@ -7,11 +7,11 @@ def _text(value: list | None) -> str:
 
 
 def _name(value: dict | None) -> str:
-    return (value or {}).get("name", "")
+    return (value or {}).get("name") or ""
 
 
 def _names(value: list | None) -> str:
-    return " ".join(_name(v) for v in value or [])
+    return " ".join(name for v in value or [] if (name := _name(v)))
 
 
 def _date(value: dict | None) -> str:
